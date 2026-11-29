@@ -1465,6 +1465,13 @@ _dm_games = _dm_games.astype({c: "float64" for c in ("home_pts", "visitor_pts", 
 _dm_all = daily_matchups.build_cached(_dm_seasons, _dm_games, _dm_ratings, _team_league, _div_of)
 _dm_all = {s: d for s, d in _dm_all.items() if d}
 daily_matchups.add_juice(_dm_all, {s for s in _dm_all if s != _dm_live})
+
+# ── Rivalries tab (docs/data/rivalries/) ────────────────────────────────────
+# Every franchise pair's series, ratings and meetings (rivalries.py), built
+# from the canonical names before the era display names are added.
+import rivalries
+print("Writing rivalries/...")
+rivalries.build(_dm_all, display_name, slug, 'MLB')
 # Era names for display (Indians, not Guardians, in 1995); 'home'/'away'
 # stay canonical so team links resolve. Only written where the two differ.
 for _s, _days in _dm_all.items():
