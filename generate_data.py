@@ -1234,12 +1234,12 @@ SHORT_SEASONS = {
     1995: {
         'tag': 'strike-delayed 144g',
         'category': 'labor',
-        'note': "The 1995 season was shortened to 144 games; spring training and the start of the season were delayed by the residual 1994-95 strike.",
+        'note': "The 1995 season was shortened to 144 games; spring training and the start of the season were delayed by the residual 1994-95 strike",
     },
     2020: {
         'tag': 'COVID 60g',
         'category': 'covid',
-        'note': "The 2020 season was shortened to 60 games with regional-only play; postseason expanded to 16 teams and played in a bubble.",
+        'note': "The 2020 season was shortened to 60 games with regional-only play; postseason expanded to 16 teams and played in a bubble",
     },
 }
 
