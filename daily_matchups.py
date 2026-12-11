@@ -37,7 +37,9 @@ from scipy.special import ndtr
 import playoff_sim
 
 N_SIMS = 10_000                   # fleet standard since 2026-10-02
-TOTAL_B = 0.425
+# Refit 2026-12 for the mock-game ratings (smaller rating gaps): same procedure as the original fit,
+# new value = old value x (refit on new ratings / refit on old ratings). research: goat-face-validity-2026-12/shrink
+TOTAL_B = 0.636   # was 0.425
 PARK_C = 1.108
 MU_PRIOR_GAMES = 300
 PS_OFFSET = -0.737

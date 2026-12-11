@@ -37,8 +37,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: griffey_ratings.csv.gz
-          key: griffey-ratings-w155n-${{ github.run_id }}
-          restore-keys: griffey-ratings-w155n-
+          key: griffey-ratings-mock20-${{ github.run_id }}
+          restore-keys: griffey-ratings-mock20-
 
       - name: Run ratings engine
         run: python griffey.py
@@ -52,7 +52,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: griffey_ratings.csv.gz
-          key: griffey-ratings-w155n-${{ github.run_id }}
+          key: griffey-ratings-mock20-${{ github.run_id }}
 
       # title_odds_cache/ holds per-season Monte Carlo results (playoff_sim.py),
       # fingerprinted by engine code + each season's games and ratings, so a

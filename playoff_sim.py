@@ -26,12 +26,14 @@ from scipy.special import ndtr
 N_SIMS = 10_000            # every snapshot, playoffs included (fleet standard since 2026-10-02)
 
 # (first season, A, home-field runs), fit per era.
+# Refit 2026-12 for the mock-game ratings (smaller rating gaps): same procedure as the original fit,
+# new value = old value x (refit on new ratings / refit on old ratings). research: goat-face-validity-2026-12/shrink
 ERA_PARAMS = [
-    (1961, 0.2038, 0.475),
-    (1980, 0.1662, 0.582),
-    (2000, 0.1741, 0.616),
-    (2010, 0.1801, 0.504),
-    (2021, 0.1829, 0.433),
+    (1961, 0.2480, 0.390),
+    (1980, 0.2026, 0.480),
+    (2000, 0.2145, 0.500),
+    (2010, 0.2215, 0.410),
+    (2021, 0.2260, 0.350),
 ]
 # Ratings aren't fixed for the rest of the season: each simulation gives
 # every team a random rating offset for the remaining games, SD =
@@ -39,7 +41,7 @@ ERA_PARAMS = [
 # league's ratings actually moved from each date to the end of the regular
 # season. Zero once the regular season is over. (Same fix as DILLON: fixed
 # ratings made early-season odds overconfident.)
-DRIFT_SD0, DRIFT_K = 0.633, 0.46
+DRIFT_SD0, DRIFT_K = 0.513, 0.46   # 2026-12 refit (was 0.633; shape kept)
 NO_POSTSEASON = {1994}                 # strike
 # 1995-97 Division Series matchups followed a fixed rotation, not seeding;
 # the wild card's actual opponent in the years that broke the usual rule
